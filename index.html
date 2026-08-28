@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Singularity Esports — Collapse the Competition</title>
+<meta name="description" content="Singularity Esports — competitive UK esports organisation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07060b;
+    --bg-alt:#0c0a15;
+    --surface:#131020;
+    --surface-2:#1a1529;
+    --border:rgba(167,139,250,0.16);
+    --border-bright:rgba(167,139,250,0.4);
+    --text:#EDEAF5;
+    --text-dim:#948fa8;
+    --text-dimmer:#635e78;
+    --violet:#7C3AED;
+    --violet-bright:#A78BFA;
+    --pink:#E879F9;
+    --disp:'Space Grotesk',sans-serif;
+    --body:'Inter',sans-serif;
+    --mono:'JetBrains Mono',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--violet-bright);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--violet-bright);}
+  h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:-0.01em;}
+  section{position:relative;padding:110px 0;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;
+    padding:14px 26px;border-radius:2px;border:1px solid var(--border-bright);
+    background:transparent;color:var(--text);cursor:pointer;
+    transition:border-color .25s ease, background .25s ease, transform .25s ease;
+  }
+  .btn:hover{border-color:var(--pink);transform:translateY(-2px);}
+  .btn.primary{background:var(--violet);border-color:var(--violet);}
+  .btn.primary:hover{background:var(--pink);border-color:var(--pink);color:#0c0a15;}
+  .btn:focus-visible, a:focus-visible, button:focus-visible{outline:2px solid var(--pink);outline-offset:3px;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(7,6,11,0.72);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;max-width:1180px;margin:0 auto;}
+  .logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;font-size:16px;letter-spacing:.04em;}
+  .logo .mark{width:30px;height:30px;position:relative;}
+  .logo .mark svg{width:100%;height:100%;}
+  .nav-links{display:flex;gap:30px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;}
+  .nav-links a{color:var(--text-dim);transition:color .2s ease;position:relative;}
+  .nav-links a:hover{color:var(--text);}
+  .nav-social{display:flex;gap:16px;font-family:var(--mono);font-size:12px;color:var(--text-dim);}
+  .nav-social a:hover{color:var(--violet-bright);}
+  .menu-toggle{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px;}
+  .menu-toggle span{width:22px;height:2px;background:var(--text);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;align-items:center;
+    padding-top:120px;
+    position:relative;
+    overflow:hidden;
+  }
+  .horizon{
+    position:absolute;
+    top:50%;left:72%;
+    width:900px;height:900px;
+    transform:translate(-50%,-50%);
+    pointer-events:none;
+    z-index:0;
+  }
+  .horizon .ring{
+    position:absolute;top:50%;left:50%;
+    border-radius:50%;
+    border:1px solid var(--border-bright);
+    transform:translate(-50%,-50%);
+    animation:spin linear infinite;
+  }
+  .horizon .ring:nth-child(1){width:900px;height:900px;animation-duration:90s;}
+  .horizon .ring:nth-child(2){width:680px;height:680px;border-color:rgba(232,121,249,0.22);animation-duration:70s;animation-direction:reverse;}
+  .horizon .ring:nth-child(3){width:460px;height:460px;animation-duration:50s;}
+  .horizon .core{
+    position:absolute;top:50%;left:50%;width:220px;height:220px;
+    transform:translate(-50%,-50%);
+    border-radius:50%;
+    background:radial-gradient(circle at 50% 50%, rgba(124,58,237,0.9), rgba(124,58,237,0.25) 45%, transparent 70%);
+    filter:blur(6px);
+  }
+  @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg);}}
+  .hero-inner{position:relative;z-index:1;max-width:640px;}
+  .hero h1{font-size:clamp(42px,7vw,74px);line-height:1.02;margin:20px 0 22px;}
+  .hero h1 em{font-style:normal;color:var(--violet-bright);}
+  .hero p{color:var(--text-dim);font-size:17px;max-width:480px;margin-bottom:34px;}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+
+  .ticker{
+    position:absolute;bottom:0;left:0;right:0;
+    border-top:1px solid var(--border);
+    background:rgba(19,16,32,0.6);
+    padding:18px 0;
+    z-index:1;
+  }
+  .ticker-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+  .ticker .label{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--text-dimmer);text-transform:uppercase;}
+  .ticker .score{font-family:var(--disp);font-size:15px;display:flex;align-items:center;gap:10px;}
+  .ticker .score .tag{font-family:var(--mono);font-size:11px;color:var(--violet-bright);border:1px solid var(--border-bright);padding:3px 8px;}
+
+  /* ---------- SECTION HEADS ---------- */
+  .section-head{max-width:560px;margin-bottom:56px;}
+  .section-head h2{font-size:clamp(28px,4vw,40px);margin-top:14px;}
+  .section-head p{color:var(--text-dim);margin-top:14px;}
+
+  /* ---------- IDENTITY ---------- */
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);}
+  .pillar{background:var(--bg);padding:38px 32px;}
+  .pillar .num{font-family:var(--mono);font-size:12px;color:var(--violet-bright);}
+  .pillar h3{font-size:20px;margin:16px 0 10px;}
+  .pillar p{color:var(--text-dim);font-size:14.5px;}
+
+  /* ---------- ROSTER ---------- */
+  .roster-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;}
+  .player{
+    background:var(--surface);border:1px solid var(--border);
+    padding:26px 18px;cursor:pointer;
+    transition:border-color .25s ease, transform .25s ease, background .25s ease;
+    text-align:left;
+  }
+  .player:hover{border-color:var(--border-bright);transform:translateY(-4px);background:var(--surface-2);}
+  .player .avatar{
+    width:52px;height:52px;border-radius:50%;
+    background:linear-gradient(135deg,var(--violet),var(--pink));
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--disp);font-weight:700;font-size:18px;color:#0c0a15;
+    margin-bottom:18px;
+  }
+  .player .role{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--violet-bright);text-transform:uppercase;}
+  .player h3{font-size:19px;margin:8px 0 8px;}
+  .player p{font-size:13px;color:var(--text-dim);}
+
+  /* ---------- MODAL ---------- */
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(4,3,8,0.82);backdrop-filter:blur(6px);
+    z-index:200;display:none;align-items:center;justify-content:center;padding:24px;
+  }
+  .modal-overlay.open{display:flex;}
+  .modal{
+    background:var(--surface);border:1px solid var(--border-bright);
+    max-width:480px;width:100%;padding:40px;position:relative;
+  }
+  .modal-close{position:absolute;top:16px;right:16px;background:none;border:none;color:var(--text-dim);font-size:22px;cursor:pointer;line-height:1;}
+  .modal-close:hover{color:var(--pink);}
+  .modal .avatar{width:64px;height:64px;font-size:22px;margin-bottom:20px;}
+  .modal .eyebrow{margin-bottom:8px;}
+  .modal h3{font-size:26px;margin-bottom:4px;}
+  .modal .sub{color:var(--text-dim);font-family:var(--mono);font-size:12px;margin-bottom:24px;}
+  .stat-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px;}
+  .stat-row span:first-child{color:var(--text-dim);}
+  .stat-row span:last-child{font-family:var(--mono);}
+
+  /* ---------- MATCHES ---------- */
+  .matches{border:1px solid var(--border);}
+  .match-row{
+    display:grid;grid-template-columns:110px 1fr auto;align-items:center;gap:18px;
+    padding:22px 26px;border-bottom:1px solid var(--border);
+  }
+  .match-row:last-child{border-bottom:none;}
+  .match-date{font-family:var(--mono);font-size:12px;color:var(--text-dim);}
+  .match-date b{color:var(--text);font-size:18px;display:block;font-family:var(--disp);}
+  .match-teams{display:flex;align-items:center;gap:14px;font-family:var(--disp);font-size:16px;flex-wrap:wrap;}
+  .match-teams .vs{font-family:var(--mono);font-size:11px;color:var(--text-dimmer);}
+  .match-time{font-family:var(--mono);font-size:12px;color:var(--violet-bright);white-space:nowrap;}
+
+  /* ---------- TOURNAMENTS ---------- */
+  .tourn-tabs{display:flex;gap:10px;margin-bottom:0;flex-wrap:wrap;}
+  .tourn-tab{
+    font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+    padding:12px 20px;border:1px solid var(--border);background:var(--surface);cursor:pointer;color:var(--text-dim);
+  }
+  .tourn-tab.active{color:var(--text);border-color:var(--violet-bright);background:var(--surface-2);}
+  .tourn-panel{border:1px solid var(--border);border-top:none;padding:36px;display:none;}
+  .tourn-panel.active{display:block;}
+  .tourn-status{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--pink);text-transform:uppercase;margin-bottom:12px;}
+  .tourn-panel h3{font-size:24px;margin-bottom:6px;}
+  .tourn-panel .dates{font-family:var(--mono);font-size:12px;color:var(--text-dim);margin-bottom:18px;}
+  .tourn-panel p.desc{color:var(--text-dim);max-width:520px;margin-bottom:26px;}
+  .tourn-meta{display:flex;gap:40px;flex-wrap:wrap;}
+  .tourn-meta div span{display:block;font-family:var(--mono);font-size:11px;color:var(--text-dimmer);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;}
+  .tourn-meta div b{font-family:var(--disp);font-size:18px;}
+
+  /* ---------- STATS ---------- */
+  .stats-bar{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    border:1px solid var(--border);
+  }
+  .stat{padding:36px 24px;text-align:center;border-right:1px solid var(--border);}
+  .stat:last-child{border-right:none;}
+  .stat b{font-family:var(--disp);font-size:38px;background:linear-gradient(135deg,var(--violet-bright),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;display:block;}
+  .stat span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);}
+
+  /* ---------- NEWS ---------- */
+  .news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .news-card{border:1px solid var(--border);padding:28px;transition:border-color .25s ease;}
+  .news-card:hover{border-color:var(--border-bright);}
+  .news-card .date{font-family:var(--mono);font-size:11px;color:var(--violet-bright);letter-spacing:.08em;}
+  .news-card h3{font-size:19px;margin:14px 0 10px;}
+  .news-card p{color:var(--text-dim);font-size:14px;}
+
+  /* ---------- MEDIA ---------- */
+  .media-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .media-tile{
+    aspect-ratio:16/10;border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;
+    background:linear-gradient(160deg, var(--surface), var(--bg));
+    cursor:pointer;transition:border-color .25s ease;
+  }
+  .media-tile:hover{border-color:var(--border-bright);}
+  .media-tile .play{width:42px;height:42px;border-radius:50%;border:1px solid var(--border-bright);display:flex;align-items:center;justify-content:center;font-size:13px;}
+  .media-tile span{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);}
+
+  /* ---------- CONTACT ---------- */
+  .contact{text-align:center;}
+  .contact h2{font-size:clamp(30px,5vw,48px);max-width:640px;margin:18px auto 20px;}
+  .contact p{color:var(--text-dim);max-width:460px;margin:0 auto 34px;}
+
+  footer{border-top:1px solid var(--border);padding:40px 0;}
+  .footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px;}
+  .footer-inner .logo{font-size:14px;}
+  .footer-inner p{font-family:var(--mono);font-size:11px;color:var(--text-dimmer);}
+  .tag-line{font-family:var(--mono);font-size:11px;color:var(--violet-bright);letter-spacing:.1em;}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media (max-width:900px){
+    .pillars{grid-template-columns:1fr;}
+    .roster-grid{grid-template-columns:repeat(2,1fr);}
+    .news-grid,.media-grid{grid-template-columns:1fr;}
+    .stats-bar{grid-template-columns:repeat(2,1fr);}
+    .stat:nth-child(2){border-right:none;}
+    .nav-links,.nav-social{display:none;}
+    .menu-toggle{display:flex;}
+    .match-row{grid-template-columns:1fr;text-align:left;gap:6px;}
+    .horizon{opacity:0.5;right:-200px;}
+  }
+  @media (max-width:560px){
+    .roster-grid{grid-template-columns:1fr;}
+    section{padding:80px 0;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#home" class="logo">
+      <span class="mark">
+        <svg viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="18" stroke="#A78BFA" stroke-width="1"/>
+          <circle cx="20" cy="20" r="11" stroke="#E879F9" stroke-width="1" opacity="0.6"/>
+          <circle cx="20" cy="20" r="4.5" fill="#7C3AED"/>
+        </svg>
+      </span>
+      SINGULARITY
+    </a>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#roster">Roster</a>
+      <a href="#matches">Matches</a>
+      <a href="#tournaments">Tournaments</a>
+      <a href="#news">News</a>
+      <a href="#media">Media</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-social">
+      <a href="#" aria-label="Discord">Discord</a>
+      <a href="#" aria-label="X / Twitter">X</a>
+      <a href="#" aria-label="YouTube">YT</a>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- HOME -->
+<section class="hero" id="home">
+  <div class="horizon" aria-hidden="true">
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <div class="core"></div>
+  </div>
+  <div class="wrap">
+    <div class="hero-inner">
+      <p class="eyebrow">UK Esports Organisation</p>
+      <h1>Collapse<br>the <em>competition.</em></h1>
+      <p>Singularity Esports is a competitive UK-based organisation built on precision, discipline and an unwillingness to lose. Every match pulls the odds our way.</p>
+      <div class="hero-ctas">
+        <a href="#roster" class="btn primary">Meet the roster</a>
+        <a href="#matches" class="btn">View matches</a>
+      </div>
+    </div>
+  </div>
+  <div class="ticker">
+    <div class="wrap ticker-inner">
+      <span class="label">Latest Result</span>
+      <div class="score">
+        <span class="tag">SGY</span>
+        <span>3 — 1</span>
+        <span class="tag">OPP</span>
+        <span style="color:var(--text-dim);font-family:var(--mono);font-size:12px;">Victory · Placeholder Tournament</span>
+      </div>
+      <a href="#tournaments" class="label" style="color:var(--violet-bright);">View tournaments →</a>
+    </div>
+  </div>
+</section>
+
+<!-- IDENTITY -->
+<section id="identity">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Who we are</p>
+      <h2>Nothing escapes the pull.</h2>
+      <p>A roster of competitors pulled together by one gravity: the will to win. Replace this copy with your team's real story.</p>
+    </div>
+    <div class="pillars reveal">
+      <div class="pillar">
+        <span class="num">01</span>
+        <h3>Focus</h3>
+        <p>Every scrim, every rotation, every round — locked on the objective.</p>
+      </div>
+      <div class="pillar">
+        <span class="num">02</span>
+        <h3>Synergy</h3>
+        <p>Five players, one mass. Individually strong, collectively unstoppable.</p>
+      </div>
+      <div class="pillar">
+        <span class="num">03</span>
+        <h3>Dominance</h3>
+        <p>We don't chase results. We collapse the bracket around us.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROSTER -->
+<section id="roster">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">The Squad</p>
+      <h2>Our Roster</h2>
+      <p>Click a player to view their profile. Swap in your real players, roles and stats.</p>
+    </div>
+    <div class="roster-grid reveal" id="rosterGrid">
+      <!-- Player cards: edit name/role/tag/stats in the data-* attributes -->
+      <button class="player" data-name="Player One" data-role="IGL" data-blurb="Strategic leader & clutch caller." data-stat1="Maps played|142" data-stat2="Win rate|58%" data-stat3="Joined|Jan 2025">
+        <div class="avatar">P1</div>
+        <p class="role">IGL</p>
+        <h3>Player One</h3>
+        <p>Strategic leader & clutch caller.</p>
+      </button>
+      <button class="player" data-name="Player Two" data-role="Duelist" data-blurb="Precision under pressure." data-stat1="Maps played|138" data-stat2="Win rate|54%" data-stat3="Joined|Jan 2025">
+        <div class="avatar">P2</div>
+        <p class="role">Duelist</p>
+        <h3>Player Two</h3>
+        <p>Precision under pressure.</p>
+      </button>
+      <button class="player" data-name="Player Three" data-role="Flex" data-blurb="First in. Fearless always." data-stat1="Maps played|130" data-stat2="Win rate|55%" data-stat3="Joined|Mar 2025">
+        <div class="avatar">P3</div>
+        <p class="role">Flex</p>
+        <h3>Player Three</h3>
+        <p>First in. Fearless always.</p>
+      </button>
+      <button class="player" data-name="Player Four" data-role="Sentinel" data-blurb="Utility specialist & anchor." data-stat1="Maps played|126" data-stat2="Win rate|53%" data-stat3="Joined|Mar 2025">
+        <div class="avatar">P4</div>
+        <p class="role">Sentinel</p>
+        <h3>Player Four</h3>
+        <p>Utility specialist & anchor.</p>
+      </button>
+      <button class="player" data-name="Player Five" data-role="Initiator" data-blurb="Quiet moves. Loud results." data-stat1="Maps played|119" data-stat2="Win rate|56%" data-stat3="Joined|Jun 2025">
+        <div class="avatar">P5</div>
+        <p class="role">Initiator</p>
+        <h3>Player Five</h3>
+        <p>Quiet moves. Loud results.</p>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- MATCHES -->
+<section id="matches">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Competition</p>
+      <h2>Upcoming Matches</h2>
+      <p>All times GMT+1. Update with your real schedule.</p>
+    </div>
+    <div class="matches reveal">
+      <div class="match-row">
+        <div class="match-date">AUG<b>29</b></div>
+        <div class="match-teams">Singularity <span class="vs">VS</span> Opponent One</div>
+        <div class="match-time">7:30 PM</div>
+      </div>
+      <div class="match-row">
+        <div class="match-date">SEP<b>05</b></div>
+        <div class="match-teams">Singularity <span class="vs">VS</span> Opponent Two</div>
+        <div class="match-time">7:30 PM</div>
+      </div>
+      <div class="match-row">
+        <div class="match-date">SEP<b>12</b></div>
+        <div class="match-teams">Singularity <span class="vs">VS</span> TBD</div>
+        <div class="match-time">6:00 PM</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOURNAMENTS -->
+<section id="tournaments">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Tournaments</p>
+      <h2>Recent Tournaments</h2>
+      <p>Select a tournament to view details.</p>
+    </div>
+    <div class="reveal">
+      <div class="tourn-tabs">
+        <button class="tourn-tab active" data-tab="t1">Placeholder Cup</button>
+        <button class="tourn-tab" data-tab="t2">Next Circuit</button>
+        <button class="tourn-tab" data-tab="t3">Monthly Series</button>
+      </div>
+      <div class="tourn-panel active" id="t1">
+        <p class="tourn-status">Completed</p>
+        <h3>Placeholder Cup Season 1</h3>
+        <p class="dates">July 07, 2026 → August 08, 2026</p>
+        <p class="desc">Singularity Esports battled through the season and reached the Lower Bracket Finals. Replace with your team's real run.</p>
+        <div class="tourn-meta">
+          <div><span>Result</span><b>Lower Bracket Finals</b></div>
+          <div><span>Latest Match</span><b>3 — 1 Victory</b></div>
+          <div><span>Status</span><b>Completed</b></div>
+        </div>
+      </div>
+      <div class="tourn-panel" id="t2">
+        <p class="tourn-status">Upcoming</p>
+        <h3>Next Circuit</h3>
+        <p class="dates">September 05, 2026 → TBD</p>
+        <p class="desc">A new tournament and another opportunity for the roster to prove themselves.</p>
+        <div class="tourn-meta">
+          <div><span>Placement</span><b>TBD</b></div>
+          <div><span>Status</span><b>Upcoming</b></div>
+          <div><span>Goal</span><b>#1</b></div>
+        </div>
+      </div>
+      <div class="tourn-panel" id="t3">
+        <p class="tourn-status">Upcoming</p>
+        <h3>Monthly Series</h3>
+        <p class="dates">August 29, 2026</p>
+        <p class="desc">A monthly limit-test tournament designed to push the team against competitive opposition.</p>
+        <div class="tourn-meta">
+          <div><span>Placement</span><b>TBD</b></div>
+          <div><span>Status</span><b>Upcoming</b></div>
+          <div><span>Goal</span><b>Win</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats" style="padding-top:0;">
+  <div class="wrap reveal">
+    <div class="stats-bar">
+      <div class="stat"><b>11</b><span>Tournament Map Wins</span></div>
+      <div class="stat"><b>1</b><span>Podium Finishes</span></div>
+      <div class="stat"><b>31</b><span>Scrim Wins</span></div>
+      <div class="stat"><b>#1</b><span>Goal</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news">
+  <div class="wrap">
+    <div class="section-head reveal" style="display:flex;justify-content:space-between;align-items:flex-end;max-width:none;">
+      <div>
+        <p class="eyebrow">Latest</p>
+        <h2>News</h2>
+      </div>
+      <a href="#" class="btn">View all →</a>
+    </div>
+    <div class="news-grid reveal">
+      <div class="news-card">
+        <p class="date">MAY 18, 2026</p>
+        <h3>Major Qualifier Victory</h3>
+        <p>Singularity secures a place at the summer major. Swap in your own headline.</p>
+      </div>
+      <div class="news-card">
+        <p class="date">MAY 10, 2026</p>
+        <h3>New Partnership</h3>
+        <p>A new chapter begins with our latest partner. Swap in your own headline.</p>
+      </div>
+      <div class="news-card">
+        <p class="date">APR 28, 2026</p>
+        <h3>Tournament Champions</h3>
+        <p>A statement performance from the full roster. Swap in your own headline.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEDIA -->
+<section id="media">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Watch & Follow</p>
+      <h2>Media</h2>
+      <p>Link these tiles to your real VODs and channels.</p>
+    </div>
+    <div class="media-grid reveal">
+      <a class="media-tile" href="#">
+        <div class="play">▶</div>
+        <span>Match Highlights</span>
+      </a>
+      <a class="media-tile" href="#">
+        <div class="play">▶</div>
+        <span>Behind the Scenes</span>
+      </a>
+      <a class="media-tile" href="#">
+        <div class="play">▶</div>
+        <span>Training Day</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <p class="eyebrow" style="justify-content:center;">Join the movement</p>
+    <h2>Ready to compete?</h2>
+    <p>For partnerships, media or team enquiries, reach out to the Singularity Esports team.</p>
+    <a href="mailto:hello@singularityesports.example" class="btn primary">Contact us</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <a href="#home" class="logo">
+      <span class="mark">
+        <svg viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="18" stroke="#A78BFA" stroke-width="1"/>
+          <circle cx="20" cy="20" r="11" stroke="#E879F9" stroke-width="1" opacity="0.6"/>
+          <circle cx="20" cy="20" r="4.5" fill="#7C3AED"/>
+        </svg>
+      </span>
+      SINGULARITY
+    </a>
+    <p>© 2026 Singularity Esports. Built with passion. Competing with purpose.</p>
+    <p class="tag-line">#CollapseTheCompetition</p>
+  </div>
+</footer>
+
+<!-- Player modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+    <div class="avatar" id="modalAvatar"></div>
+    <p class="eyebrow" id="modalRole"></p>
+    <h3 id="modalName"></h3>
+    <p class="sub" id="modalBlurb"></p>
+    <div id="modalStats"></div>
+  </div>
+</div>
+
+<script>
+  // Mobile menu
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.querySelector('.nav-links');
+  const navSocial = document.querySelector('.nav-social');
+  menuToggle.addEventListener('click', () => {
+    const isOpen = navLinks.style.display === 'flex';
+    navLinks.style.display = isOpen ? 'none' : 'flex';
+    navSocial.style.display = isOpen ? 'none' : 'flex';
+    navLinks.style.flexDirection = 'column';
+    navSocial.style.flexDirection = 'column';
+    menuToggle.setAttribute('aria-expanded', String(!isOpen));
+  });
+
+  // Tournament tabs
+  document.querySelectorAll('.tourn-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tourn-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tourn-panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Player modal
+  const overlay = document.getElementById('modalOverlay');
+  document.querySelectorAll('.player').forEach(card => {
+    card.addEventListener('click', () => {
+      document.getElementById('modalAvatar').textContent = card.querySelector('.avatar').textContent;
+      document.getElementById('modalRole').textContent = card.dataset.role + ' · Singularity Esports';
+      document.getElementById('modalName').textContent = card.dataset.name;
+      document.getElementById('modalBlurb').textContent = card.dataset.blurb;
+      const statsEl = document.getElementById('modalStats');
+      statsEl.innerHTML = '';
+      [card.dataset.stat1, card.dataset.stat2, card.dataset.stat3].forEach(s => {
+        if(!s) return;
+        const [label, value] = s.split('|');
+        const row = document.createElement('div');
+        row.className = 'stat-row';
+        row.innerHTML = `<span>${label}</span><span>${value}</span>`;
+        statsEl.appendChild(row);
+      });
+      overlay.classList.add('open');
+    });
+  });
+  document.getElementById('modalClose').addEventListener('click', () => overlay.classList.remove('open'));
+  overlay.addEventListener('click', e => { if(e.target === overlay) overlay.classList.remove('open'); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') overlay.classList.remove('open'); });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
